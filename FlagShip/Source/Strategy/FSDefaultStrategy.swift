@@ -62,8 +62,9 @@ class FSDefaultStrategy: FSDelegateStrategy {
     
     /// Activate Flag
     func activateFlag(_ flag: FSFlag) {
-        // Prefetch uses Wingify `fetchFlags` (no impressions). Exposure via `exposeResult`
-        // when Flagship `value` / `visitorExposed` runs (visitorExposed defaults to true).
+        // Prefetch uses Wingify `fetchFlags` (no impressions, including holdouts).
+        // Exposure via `exposeResult` when Flagship `value` / `visitorExposed` runs
+        // (visitorExposed defaults to true) — also for disabled/holdout stub flags.
         if visitor.wingifyFeatureKeys.contains(flag.key) {
             FSWingifyRuntime.integration?.exposeFlag(for: visitor, featureKey: flag.key)
             FlagshipLogManager.Log(
@@ -165,7 +166,8 @@ class FSDefaultStrategy: FSDelegateStrategy {
     }
         
     func getModificationInfo(_ key: String) -> [String: Any]? {
-        if let flagObject = resolveModification(key) {
+        // Skip Wingify holdout/disabled stubs (NSNull value) — they exist only so exposeResult can run.
+        if let flagObject = resolveModification(key), !(flagObject.value is NSNull) {
             return ["campaignId": flagObject.campaignId,
                     "variationGroupId": flagObject.variationGroupId,
                     "variationId": flagObject.variationId,
@@ -176,9 +178,14 @@ class FSDefaultStrategy: FSDelegateStrategy {
     }
     
     func getFlagStatus(_ key: String) -> FSFlagStatus {
-        // Wingify-known keys take priority; disabled Wingify keys are NOT_FOUND (no ABTasty fallback).
+        // Wingify-known keys take priority (including disabled/holdout stubs kept for exposeResult).
+        // No ABTasty fallback when the key belongs to Wingify settings.
         if visitor.wingifyFeatureKeys.contains(key) {
             if visitor.wingifyFlags.keys.contains(key) {
+                // Holdout / disabled stubs use NSNull — treat as NOT_FOUND for value consumers.
+                if visitor.wingifyFlags[key]?.value is NSNull {
+                    return .NOT_FOUND
+                }
                 return visitor.fetchStatus == .FETCHED ? .FETCHED : .FETCH_REQUIRED
             }
             return .NOT_FOUND

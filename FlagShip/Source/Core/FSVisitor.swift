@@ -42,7 +42,7 @@ import Foundation
 
     /// Modifications from ABTasty Decision API / Bucketing
     public internal(set) var currentFlags: [String: FSModification] = [:] /// Empty
-    /// Modifications evaluated via Wingify during `fetchFlags` (enabled features only)
+    /// Modifications evaluated via Wingify during `fetchFlags` (enabled + disabled/holdout stubs)
     public internal(set) var wingifyFlags: [String: FSModification] = [:]
     /// All Wingify feature keys from settings (including disabled). Used so getFlag prefers Wingify over ABTasty for these keys.
     var wingifyFeatureKeys: Set<String> = []

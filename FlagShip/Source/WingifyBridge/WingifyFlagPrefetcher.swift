@@ -36,8 +36,9 @@ enum WingifyFlagPrefetcher {
 
             // Single bulk call — no getFeatureKeys + N× getFlag loop.
             // `flagNames: nil` evaluates every feature from settings.
-            // fetchFlags uses shouldSendTrackingCalls: false → sticky + variationShownSent=false.
-            // Flagship value()/visitorExposed calls exposeResult to send impressions.
+            // fetchFlags uses shouldSendTrackingCalls: false → sticky + variationShownSent=false
+            // (including holdout / not-in-holdout rows). Flagship value()/visitorExposed
+            // calls exposeResult, which rebuilds and sends those deferred impressions.
             WingifyFme.fetchFlags(flagNames: nil, context: context) { collection in
                 completion(
                     WingifyPrefetchResult(

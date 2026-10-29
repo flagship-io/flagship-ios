@@ -26,8 +26,7 @@ enum WingifyContextMapper {
             shouldUseDeviceIdAsUserId: options?.shouldUseDeviceIdAsUserId ?? false,
             customVariables: visitorContext,
             postSegmentationVariables: options?.postSegmentationVariables,
-            ipAddress: ipAddress.isEmpty ? nil : ipAddress,
-            bucketingSeed: options?.bucketingSeed
+            bucketingSeed: options?.bucketingSeed, ipAddress: ipAddress.isEmpty ? nil : ipAddress
         )
 
         if let userAgent = visitorContext[userAgentContextKey] as? String, !userAgent.isEmpty {
