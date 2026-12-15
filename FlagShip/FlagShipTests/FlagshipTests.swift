@@ -10,10 +10,12 @@ import XCTest
 @testable import Flagship
 
 class FlagshipTests: XCTestCase {
-    override func setUpWithError() throws {}
-
-    func testStart() {
+    func testStart(){
+        Flagship.sharedInstance.reset()
+        XCTAssert(Flagship.sharedInstance.currentStatus.name == "SDK_NOT_INITIALIZED")
         Flagship.sharedInstance.start(envId: "gk87t3jggr10c6l6sdob", apiKey: "apiKey")
+        XCTAssert(Flagship.sharedInstance.currentStatus.name == "SDK_INITIALIZED")
+
         XCTAssert(Flagship.sharedInstance.envId == "gk87t3jggr10c6l6sdob")
         XCTAssert(Flagship.sharedInstance.apiKey == "apiKey")
         XCTAssert(Flagship.sharedInstance.currentStatus == .SDK_INITIALIZED)
@@ -34,8 +36,7 @@ class FlagshipTests: XCTestCase {
         XCTAssert(Flagship.sharedInstance.currentConfig.mode == .DECISION_API)
         XCTAssert(Flagship.sharedInstance.currentConfig.timeout == 12 / 1000)
     }
-
-    func testLogManager() {
+    func testLogManager(){
         let customLoger = FSLogManager()
         customLoger.level = .WARNING
         customLoger.onLog(level: .DEBUG, tag: "testTag", message: "testMsg")

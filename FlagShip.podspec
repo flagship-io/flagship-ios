@@ -16,9 +16,11 @@ The FlagShip SDK is an iOS framework whose goal is to help you run Flagship camp
   s.author           = { 'FlagShip' => 'adel@abtasty.com' }
   s.source           = { :git => 'https://github.com/flagship-io/flagship-ios.git', :tag => s.version.to_s }
 
-  s.ios.deployment_target  = "11.0"
-  s.tvos.deployment_target = "11.0"
-  s.osx.deployment_target = "10.13"
+  s.ios.deployment_target  = "15.0"
+  #s.tvos.deployment_target = "13.0"
+  #s.osx.deployment_target = "10.13"
+  #s.watchos.deployment_target = "5.0"   #publishing podspecs that support watchOS platform is currently broken under Xcode 14
+
   s.swift_version = "5.0"
   s.default_subspec = "Core"
 

@@ -87,6 +87,7 @@ public class FSFlag: NSObject {
                     }
                     FlagshipLogManager.Log(level: .ALL, tag: .ACTIVATE, messageToDisplay: FSLogMessage.MESSAGE(msg))
                     isSafeToExpose = false
+                    FSDataUsageTracking.sharedInstance.proceesTSFlag(crticalPointLabel: .GET_FLAG_VALUE_TYPE_WARNING, f: self, v: strategy?.visitor)
                 }
             } else {
                 result = defaultValue
@@ -109,7 +110,9 @@ public class FSFlag: NSObject {
             return defaultValue
         }
         FlagshipLogManager.Log(level: .ALL, tag: .GET_MODIFICATION, messageToDisplay: .MESSAGE("The key doon't exist ===> return the defaultValue"))
-        
+        // Send TR on flag not found
+        FSDataUsageTracking.sharedInstance.proceesTSFlag(crticalPointLabel: .GET_FLAG_VALUE_FLAG_NOT_FOUND, f: self, v: strategy?.visitor)
+
         return defaultValue
     }
 
