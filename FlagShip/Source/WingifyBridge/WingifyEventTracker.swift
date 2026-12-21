@@ -4,7 +4,7 @@
 //
 
 import Foundation
-import Flagship
+@_spi(FlagshipWingify) import Flagship
 import Wingify_FME
 
 /// Bridges Flagship `FSEvent` hits to Wingify `trackEvent`.

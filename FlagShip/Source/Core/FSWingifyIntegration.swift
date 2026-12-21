@@ -7,6 +7,8 @@ import Foundation
 
 /// Optional Wingify engine plugged in by the `FlagshipWingify` product.
 /// When nil, Flagship runs ABTasty-only (Wingify not linked).
+/// Visible only to the Wingify bridge (`@_spi(FlagshipWingify) import Flagship`).
+@_spi(FlagshipWingify)
 public protocol FSWingifyIntegration: AnyObject {
     var isConfigured: Bool { get }
     /// Calls Wingify `fetchFlags`, adapts `FlagCollection` → Flagship modifications.
@@ -30,6 +32,8 @@ public protocol FSWingifyIntegration: AnyObject {
 }
 
 /// Holds the optional Wingify integration installed by `FlagshipWingify`.
+/// Visible only to the Wingify bridge (`@_spi(FlagshipWingify) import Flagship`).
+@_spi(FlagshipWingify)
 public enum FSWingifyRuntime {
     public static weak var integration: FSWingifyIntegration?
 }

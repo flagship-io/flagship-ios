@@ -30,15 +30,16 @@ public extension FSVisitor {
         /// Init the session
         //   self.sessionDuration = Date()
         var ret: [String: FSFlag] = [:]
+        let wingify = wingifyFlagSnapshot()
         // ABTasty first, then Wingify overwrites overlapping keys in the collection view
         self.currentFlags.forEach { (key: String, _: FSModification) in
             ret.updateValue(FSFlag(key, self.strategy), forKey: key)
         }
-        self.wingifyFlags.forEach { (key: String, _: FSModification) in
+        wingify.flags.forEach { (key: String, _: FSModification) in
             ret.updateValue(FSFlag(key, self.strategy), forKey: key)
         }
         // Include Wingify-known keys that were disabled (so they appear as NOT_FOUND handles)
-        self.wingifyFeatureKeys.forEach { key in
+        wingify.featureKeys.forEach { key in
             if ret[key] == nil {
                 ret[key] = FSFlag(key, self.strategy)
             }

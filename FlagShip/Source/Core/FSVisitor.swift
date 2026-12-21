@@ -24,6 +24,13 @@ import Foundation
     case NEW_INSTANCE
 }
 
+/// Flags, feature keys, and event keys captured under `fsQueue` for one read.
+struct WingifyFlagSnapshot {
+    let flags: [String: FSModification]
+    let featureKeys: Set<String>
+    let eventKeys: Set<String>
+}
+
 /// Visitor class
 @objc public class FSVisitor: NSObject {
     let fsQueue = DispatchQueue(label: "com.flagshipVisitor.queue", attributes: .concurrent)
@@ -56,11 +63,23 @@ import Foundation
     /// Modifications
     private var _currentFlags: [String: FSModification] = [:]
     /// Modifications evaluated via Wingify during `fetchFlags` (enabled + disabled/holdout stubs)
-    public internal(set) var wingifyFlags: [String: FSModification] = [:]
+    public internal(set) var wingifyFlags: [String: FSModification] {
+        get { fsQueue.sync { _wingifyFlags } }
+        set { fsQueue.sync(flags: .barrier) { self._wingifyFlags = newValue } }
+    }
     /// All Wingify feature keys from settings (including disabled). Used so getFlag prefers Wingify over ABTasty for these keys.
-    var wingifyFeatureKeys: Set<String> = []
+    var wingifyFeatureKeys: Set<String> {
+        get { fsQueue.sync { _wingifyFeatureKeys } }
+        set { fsQueue.sync(flags: .barrier) { self._wingifyFeatureKeys = newValue } }
+    }
     /// All Wingify event identifiers from settings (feature + holdout metrics). Used so sendHit(FSEvent) prefers Wingify trackEvent.
-    var wingifyEventKeys: Set<String> = []
+    var wingifyEventKeys: Set<String> {
+        get { fsQueue.sync { _wingifyEventKeys } }
+        set { fsQueue.sync(flags: .barrier) { self._wingifyEventKeys = newValue } }
+    }
+    private var _wingifyFlags: [String: FSModification] = [:]
+    private var _wingifyFeatureKeys: Set<String> = []
+    private var _wingifyEventKeys: Set<String> = []
     /// Optional Wingify options used when mapping this visitor to `WingifyUserContext`.
     public internal(set) var wingifyUserContext: FSWingifyVisitorOptions?
     /// Context
@@ -228,11 +247,37 @@ import Foundation
         })
     }
 
+    /// One consistent Wingify view. Flags, feature keys, and event keys are replaced together.
+    func wingifyFlagSnapshot() -> WingifyFlagSnapshot {
+        fsQueue.sync {
+            WingifyFlagSnapshot(
+                flags: _wingifyFlags,
+                featureKeys: _wingifyFeatureKeys,
+                eventKeys: _wingifyEventKeys
+            )
+        }
+    }
+
+    /// Publishes a prefetch result only after all three collections are replaced.
+    func replaceWingifyFlags(
+        featureKeys: Set<String>,
+        eventKeys: Set<String>,
+        flags: [String: FSModification]
+    ) {
+        fsQueue.sync(flags: .barrier) {
+            _wingifyFeatureKeys = featureKeys
+            _wingifyEventKeys = eventKeys
+            _wingifyFlags = flags
+        }
+    }
+
+    func clearWingifyFlags() {
+        replaceWingifyFlags(featureKeys: [], eventKeys: [], flags: [:])
+    }
+
     private func prefetchWingifyFlagsIfNeeded(completion: @escaping () -> Void) {
         guard let integration = FSWingifyRuntime.integration, integration.isConfigured, hasConsented else {
-            wingifyFlags.removeAll()
-            wingifyFeatureKeys.removeAll()
-            wingifyEventKeys.removeAll()
+            clearWingifyFlags()
             completion()
             return
         }
@@ -242,9 +287,11 @@ import Foundation
                 completion()
                 return
             }
-            self.wingifyFeatureKeys = featureKeys
-            self.wingifyEventKeys = eventKeys
-            self.wingifyFlags = modifications
+            self.replaceWingifyFlags(
+                featureKeys: featureKeys,
+                eventKeys: eventKeys,
+                flags: modifications
+            )
             FlagshipLogManager.Log(
                 level: .INFO,
                 tag: .FLAG,

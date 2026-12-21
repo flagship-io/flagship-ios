@@ -138,7 +138,7 @@ class FSDefaultStrategy: FSDelegateStrategy {
         // Prefetch uses Wingify `fetchFlags` (no impressions, including holdouts).
         // Exposure via `exposeResult` when Flagship `value` / `visitorExposed` runs
         // (visitorExposed defaults to true) — also for disabled/holdout stub flags.
-        if visitor.wingifyFeatureKeys.contains(flag.key) {
+        if visitor.wingifyFlagSnapshot().featureKeys.contains(flag.key) {
             FSWingifyRuntime.integration?.exposeFlag(for: visitor, featureKey: flag.key)
             FlagshipLogManager.Log(
                 level: .INFO,
@@ -286,10 +286,11 @@ class FSDefaultStrategy: FSDelegateStrategy {
     func getFlagStatus(_ key: String) -> FSFlagStatus {
         // Wingify-known keys take priority (including disabled/holdout stubs kept for exposeResult).
         // No ABTasty fallback when the key belongs to Wingify settings.
-        if visitor.wingifyFeatureKeys.contains(key) {
-            if visitor.wingifyFlags.keys.contains(key) {
+        let wingify = visitor.wingifyFlagSnapshot()
+        if wingify.featureKeys.contains(key) {
+            if wingify.flags.keys.contains(key) {
                 // Holdout / disabled stubs use NSNull — treat as NOT_FOUND for value consumers.
-                if visitor.wingifyFlags[key]?.value is NSNull {
+                if wingify.flags[key]?.value is NSNull {
                     return .NOT_FOUND
                 }
                 return visitor.fetchStatus == .FETCHED ? .FETCHED : .FETCH_REQUIRED
@@ -317,8 +318,9 @@ class FSDefaultStrategy: FSDelegateStrategy {
 
     /// Resolves a flag: check Wingify first (if key was in Wingify settings), otherwise ABTasty `currentFlags`.
     private func resolveModification(_ key: String) -> FSModification? {
-        if visitor.wingifyFeatureKeys.contains(key) {
-            return visitor.wingifyFlags[key]
+        let wingify = visitor.wingifyFlagSnapshot()
+        if wingify.featureKeys.contains(key) {
+            return wingify.flags[key]
         }
         return visitor.currentFlags[key]
     }
@@ -349,7 +351,7 @@ class FSDefaultStrategy: FSDelegateStrategy {
               eventName != FSConsentAction,
               let integration = FSWingifyRuntime.integration,
               integration.isConfigured,
-              visitor.wingifyEventKeys.contains(eventName)
+              visitor.wingifyFlagSnapshot().eventKeys.contains(eventName)
         else {
             return false
         }

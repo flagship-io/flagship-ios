@@ -10,8 +10,7 @@ import AppTrackingTransparency
 import Flagship
 import UIKit
 
-// @main
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     fileprivate let defaults = UserDefaults.standard
     fileprivate(set) var mainBundleDict: [String: Any]?
@@ -30,6 +29,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         } catch {}
 
         return true
+    }
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+    }
+
+    func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {
     }
 
     fileprivate func registerSettingsBundle() {

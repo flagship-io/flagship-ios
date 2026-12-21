@@ -116,6 +116,8 @@ public class FSModification {
     }
 
     /// Creates a modification from a Wingify feature evaluation result.
+    /// Visible only to the Wingify bridge (`@_spi(FlagshipWingify) import Flagship`).
+    @_spi(FlagshipWingify)
     public init(
         fromWingify featureKey: String,
         valueForFlag: Any,
@@ -140,6 +142,7 @@ public class FSModification {
         self.wingifyVariableCount = wingifyVariableCount > 0 ? wingifyVariableCount : wingifyVariables.count
     }
 
+    @_spi(FlagshipWingify)
     public static func fromWingify(
         featureKey: String,
         value: Any,

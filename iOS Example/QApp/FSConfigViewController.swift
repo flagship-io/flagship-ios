@@ -8,6 +8,7 @@
 
 import Flagship
 import UIKit
+import Wingify_FME
 
 class FSConfigViewController: UIViewController, UITextFieldDelegate, FSJsonEditorDelegate {
     override var preferredStatusBarStyle: UIStatusBarStyle {
@@ -119,10 +120,11 @@ class FSConfigViewController: UIViewController, UITextFieldDelegate, FSJsonEdito
             }
 
             // Start the sdk
-            //  Flagship.sharedInstance.start(envId: envIdTextField?.text ?? "", apiKey: apiKetTextField?.text ?? "", config: fsConfig)
+            let wingifyInitOption = WingifyInitOptions(sdkKey: "73c63ee95378e9ce220f8d200295cbaf", accountId: 931144, logLevel: .debug, cachedSettingsExpiryTime: 60000)
+             Flagship.sharedInstance.start(envId: "d5j4929gqnhg00c3hr2g", apiKey: "SLVyaIuzkwtPWKfFTGSrJJpZnBnebGzeCniLjBrt", config: fsConfig, wingifyInitOptions: wingifyInitOption)
 
             print("This is on the main actor.") // envIdTextField?.text ??
-            try await Flagship.sharedInstance.start(envId: envIdTextField?.text ?? "", apiKey: apiKetTextField?.text ?? "", config: fsConfig)
+//            try await Flagship.sharedInstance.start(envId: envIdTextField?.text ?? "", apiKey: apiKetTextField?.text ?? "", config: fsConfig, wingifyInitOptions: wingifyInitOption)
 
             print("END OF START SDK CALL")
         }
@@ -167,7 +169,7 @@ class FSConfigViewController: UIViewController, UITextFieldDelegate, FSJsonEdito
     }
 
     func createVisitor() -> FSVisitor {
-        let userIdToSet: String = visitorIdTextField?.text ?? ""
+        let userIdToSet: String = "test"//visitorIdTextField?.text ?? ""
 
         let context: [String: Any] = ["segment": "coffee", "isQA": true, "testing_tracking_manager": true, "isPreRelease": true, "test": 12, "keyReleaseBucket": 12, "keyReleaseBucketMardi": "mardi", "keyBucketTer": "test", "keyBucket": true, "abcdef": 12.0, "condition1": "segment"]
 

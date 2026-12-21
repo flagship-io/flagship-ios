@@ -8,6 +8,7 @@
 
 import Flagship
 import UIKit
+import Wingify_FME
 
 @main
 
@@ -21,8 +22,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         } catch {}
 
         Task {
+            let wingifyInitOption = WingifyInitOptions(sdkKey: "73c63ee95378e9ce220f8d200295cbaf", accountId: 931144, logLevel: .debug, cachedSettingsExpiryTime: 60000)
             print("start sdk")
-            await Flagship.sharedInstance.start(envId: "bkk9glocmjcg0vtmdlng", apiKey: "DxAcxlnRB9yFBZYtLDue1q01dcXZCw6aM49CQB23")
+            await Flagship.sharedInstance.start(envId: "bkk9glocmjcg0vtmdlng", apiKey: "DxAcxlnRB9yFBZYtLDue1q01dcXZCw6aM49CQB23", wingifyInitOptions: wingifyInitOption)
             let vid = "userTest\(Int.random(in: 100 ... 1000))"
             print("create visitor ")
             Flagship.sharedInstance.newVisitor(visitorId: vid, hasConsented: true).withContext(context: ["isVip": true]).build()

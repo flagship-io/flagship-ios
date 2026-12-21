@@ -4,7 +4,7 @@
 //
 
 import Foundation
-import Flagship
+@_spi(FlagshipWingify) import Flagship
 import Wingify_FME
 
 enum WingifyFlagAdapter {
@@ -22,15 +22,19 @@ enum WingifyFlagAdapter {
     }
 
     /// Maps a Wingify `GetFlag` result into an ABTasty `FSModification`.
-    /// Stores all variables so `FSFlag.value(Value:defaultValue:)` can look them up by key.
+    /// Stores all variables so `FSFlag.value(variableKey:defaultValue:)` can look them up by key.
     /// Disabled / holdout results are kept with an empty variable map so exposure can still run.
     static func map(featureKey: String, getFlag: GetFlag) -> FSModification? {
         let variables = getFlag.getVariables()
         let variableCount = variables.count
         var variablesMap: [String: Any] = [:]
+        var firstVariableKey: String?
         for variable in variables {
             let variableKey = (variable["key"] as? String) ?? ""
             guard !variableKey.isEmpty, let variableValue = variable["value"] else { continue }
+            if firstVariableKey == nil {
+                firstVariableKey = variableKey
+            }
             let variableType = (variable["type"] as? String)?.lowercased() ?? ""
             variablesMap[variableKey] = normalizeVariableValue(variableValue, type: variableType)
         }
@@ -50,9 +54,11 @@ enum WingifyFlagAdapter {
         }
 
         let value: Any
-        if let primaryValue = variablesMap[featureKey] {
+        if variableCount > 1, let firstVariableKey, let firstValue = variablesMap[firstVariableKey] {
+            value = firstValue
+        } else if let primaryValue = variablesMap[featureKey] {
             value = primaryValue
-        } else if let first = variables.first, let firstValue = first["value"] {
+        } else if let firstVariableKey, let firstValue = variablesMap[firstVariableKey] {
             value = firstValue
         } else {
             let fallback = getFlag.getVariable(key: featureKey, defaultValue: NSNull())
@@ -60,8 +66,8 @@ enum WingifyFlagAdapter {
             value = fallback
         }
 
-        // Always expose the primary value under the feature key so
-        // `.value(Value: featureKey, defaultValue:)` works after sticky fetchFlags.
+        // Copy the primary value under the feature key so `.value(variableKey: featureKey)` works.
+        // This alias is not an extra variable: `wingifyVariableCount` stays the real Wingify count.
         if variablesMap[featureKey] == nil {
             variablesMap[featureKey] = value
         }
@@ -74,7 +80,7 @@ enum WingifyFlagAdapter {
             campaignName: featureKey,
             campaignType: "wingify",
             wingifyVariables: variablesMap,
-            wingifyVariableCount: max(variableCount, variablesMap.count)
+            wingifyVariableCount: variableCount
         )
     }
 

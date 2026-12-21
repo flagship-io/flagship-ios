@@ -35,7 +35,7 @@ public class FSFlag: NSObject {
     
     /// Getting value for flag
     /// - Parameters:
-    ///   - Value: Optional Wingify variable key. When set for a Wingify-backed flag, returns that variable's value; if missing, blank, or type-mismatched, returns `defaultValue`. Ignored for ABTasty flags.
+    ///   - variableKey: Optional Wingify variable key. When set for a Wingify-backed flag, returns that variable's value; if missing, blank, or type-mismatched, returns `defaultValue`. Ignored for ABTasty flags.
     ///   - defaultValue: input given by the developer
     ///   - visitorExposed: optional input to expose flag
     /// - Returns: Return a flag value. See the documentation for more details
@@ -43,15 +43,15 @@ public class FSFlag: NSObject {
     /// Examples:
     /// ```
     /// flag.value(defaultValue: "default")
-    /// flag.value(Value: "cta", defaultValue: "default-cta")
-    /// flag.value(Value: "discount", defaultValue: 0)
-    /// flag.value(Value: "jsontest", defaultValue: ["default": "default"] as [String: Any])
+    /// flag.value(variableKey: "cta", defaultValue: "default-cta")
+    /// flag.value(variableKey: "discount", defaultValue: 0)
+    /// flag.value(variableKey: "jsontest", defaultValue: ["default": "default"] as [String: Any])
     /// ```
     ///
     /// For dashboard **JSON** variables, pass `defaultValue` as `[String: Any]` (or `[Any]` for JSON arrays).
     /// A plain dictionary literal like `["a": "b"]` is inferred as `[String: String]` and will not match
     /// JSON objects that contain numbers/bools.
-    public func value<T>(Value valueKey: String? = nil, defaultValue: T?, visitorExposed: Bool = true) -> T? {
+    public func value<T>(variableKey valueKey: String? = nil, defaultValue: T?, visitorExposed: Bool = true) -> T? {
         var result: T?
         // Update the default value
         self.defaultValue = defaultValue
@@ -64,15 +64,7 @@ public class FSFlag: NSObject {
                 return defaultValue
             }
 
-            // Wingify: non-overloaded API with multiple variables → return defaultValue + warning
-            if shouldBlockNonOverloadedWingifyValue(flagModification, valueKey: valueKey) {
-                if visitorExposed {
-                    self.visitorExposed()
-                }
-                return defaultValue
-            }
-
-            let resolvedValue = resolveFlagValue(from: flagModification, Value: valueKey, defaultValue: defaultValue)
+            let resolvedValue = resolveFlagValue(from: flagModification, variableKey: valueKey, defaultValue: defaultValue)
 
             if let resolvedValue = resolvedValue, !(resolvedValue is NSNull) {
                 if let typedValue = castFlagValue(resolvedValue, defaultValue: defaultValue) {
@@ -117,7 +109,7 @@ public class FSFlag: NSObject {
     }
 
     /// Resolves the raw value for ABTasty or Wingify (optionally by variable key).
-    private func resolveFlagValue<T>(from modification: FSModification, Value valueKey: String?, defaultValue: T?) -> Any? {
+    private func resolveFlagValue<T>(from modification: FSModification, variableKey valueKey: String?, defaultValue: T?) -> Any? {
         if modification.type == "wingify", let valueKey = usableValueKey(valueKey) {
             if let variableValue = modification.wingifyVariableValue(for: valueKey) {
                 return variableValue
@@ -129,7 +121,8 @@ public class FSFlag: NSObject {
             }
             return nil
         }
-        // Single Wingify variable (or ABTasty): use the primary modification value
+        // No variable key: the feature's primary value. For one variable that is the variable.
+        // For several variables it is the first variable. A provided key is resolved above.
         return modification.value
     }
 
@@ -161,22 +154,6 @@ public class FSFlag: NSObject {
         return trimmed.isEmpty ? nil : trimmed
     }
 
-    /// Wingify non-overloaded `value(defaultValue:)` with multiple variables:
-    /// log a warning and signal the caller to return `defaultValue`.
-    private func shouldBlockNonOverloadedWingifyValue(_ modification: FSModification, valueKey: String?) -> Bool {
-        guard modification.type == "wingify" else { return false }
-
-        let hasValueKey = usableValueKey(valueKey) != nil
-        guard !hasValueKey else { return false }
-
-        let variableCount = max(modification.wingifyVariableCount, modification.wingifyVariables.count)
-        guard variableCount > 1 else { return false }
-
-        let msg = "Wingify feature '\(key)' contains multiple variables. Please specify a variable key using .value(Value: \"variableKey\", defaultValue:)."
-        FlagshipLogManager.Log(level: .WARNING, tag: .GET_MODIFICATION, messageToDisplay: .MESSAGE(msg))
-        return true
-    }
-    
     @objc public func visitorExposed() {
         /// check if the value function is called before
         if strategy?.getStrategy().getFlagModification(key) != nil {
@@ -290,12 +267,14 @@ public class FSFlag: NSObject {
 public extension FSFlag {
     /// Convenience for dashboard JSON object variables. Use this (or `as [String: Any]`) so
     /// mixed-type JSON like `{"age": 10, "name": "parvesh"}` is returned instead of the default.
-    func value(Value valueKey: String? = nil, defaultValue: [String: Any], visitorExposed: Bool = true) -> [String: Any] {
-        self.value(Value: valueKey, defaultValue: Optional(defaultValue), visitorExposed: visitorExposed) ?? defaultValue
+    /// The result stays optional so existing `if let` call sites keep compiling.
+    func value(variableKey valueKey: String? = nil, defaultValue: [String: Any], visitorExposed: Bool = true) -> [String: Any]? {
+        self.value(variableKey: valueKey, defaultValue: Optional(defaultValue), visitorExposed: visitorExposed)
     }
 
     /// Convenience for dashboard JSON array variables.
-    func value(Value valueKey: String? = nil, defaultValue: [Any], visitorExposed: Bool = true) -> [Any] {
-        self.value(Value: valueKey, defaultValue: Optional(defaultValue), visitorExposed: visitorExposed) ?? defaultValue
+    /// The result stays optional so existing `if let` call sites keep compiling.
+    func value(variableKey valueKey: String? = nil, defaultValue: [Any], visitorExposed: Bool = true) -> [Any]? {
+        self.value(variableKey: valueKey, defaultValue: Optional(defaultValue), visitorExposed: visitorExposed)
     }
 }

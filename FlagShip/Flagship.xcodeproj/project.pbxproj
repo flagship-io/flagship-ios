@@ -410,7 +410,7 @@
 		8B2D512C2805D36200866D61 /* Flagship_macOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Flagship_macOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B2D51352805D3FD00866D61 /* Flagship_macOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flagship_macOS.h; sourceTree = "<group>"; };
 		8B39E04623FD45F400E02DCD /* FlagshipTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlagshipTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8B535FA923FD48CB005A13CE /* Flagship.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flagship.h; sourceTree = "<group>"; };
+		8B535FA923FD48CB005A13CE /* FlagShip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlagShip.h; sourceTree = "<group>"; };
 		8B535FAA23FD48CB005A13CE /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8B67365E27FEBE4C003EC960 /* murmurhash3.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = murmurhash3.swift; sourceTree = "<group>"; };
 		8B67365F27FEBE4C003EC960 /* Data+PrettyPrint.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Data+PrettyPrint.swift"; sourceTree = "<group>"; };
@@ -597,7 +597,7 @@
 		8B535FA823FD48CB005A13CE /* Flagship */ = {
 			isa = PBXGroup;
 			children = (
-				8B535FA923FD48CB005A13CE /* Flagship.h */,
+				8B535FA923FD48CB005A13CE /* FlagShip.h */,
 				8B535FAA23FD48CB005A13CE /* Info.plist */,
 			);
 			name = Flagship;
