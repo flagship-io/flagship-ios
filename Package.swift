@@ -21,7 +21,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/wingify/vwo-fme-ios-sdk", from: "1.90.0")
+        .package(url: "https://github.com/wingify/vwo-fme-ios-sdk", from: "1.85.0")
     ],
     targets: [
         .target(
