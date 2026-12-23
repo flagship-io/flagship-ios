@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wingify/vwo-fme-ios-sdk",
       "state" : {
-        "revision" : "2240e1631778b1baa055b5ac9b7849816948061d",
-        "version" : "1.75.0"
+        "revision" : "37b3fa6b86522fe8214b92be31608b1119cc05b3",
+        "version" : "1.85.0"
       }
     }
   ],
