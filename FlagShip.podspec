@@ -5,7 +5,7 @@
 
 Pod::Spec.new do |s|
   s.name             = "FlagShip"
-  s.version          = "5.1.0"
+  s.version          = "6.0.0"
   s.summary          = "Flagship SDK"
   s.description      = <<-DESC
 The FlagShip SDK is an iOS framework whose goal is to help you run Flagship campaigns on your native app.

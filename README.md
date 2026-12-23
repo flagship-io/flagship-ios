@@ -18,6 +18,38 @@
 **Visit [https://developers.flagship.io/](https://docs.developers.flagship.io/docs/ios-sdk) to get started with Flagship.**
 
 
+## Installation
+
+### Swift Package Manager
+
+In Xcode: **File → Add Package Dependencies…** and enter:
+
+```
+https://github.com/flagship-io/flagship-ios.git
+```
+
+Use version **6.0.0** or later.
+
+In `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/flagship-io/flagship-ios.git", from: "6.0.0")
+]
+```
+
+- ABTasty only: add the `Flagship` product.
+- Dual-engine (ABTasty + Wingify): add `Flagship` and `FlagshipWingify`.
+
+### CocoaPods
+
+```ruby
+pod 'FlagShip', '~> 6.0.0'
+# Optional Wingify dual-engine add-on:
+# pod 'FlagShip/Wingify', '~> 6.0.0'
+```
+
+
 ## Docs
 
 - [Get Started](https://docs.developers.flagship.io/docs/ios-v30x#getting-started) 
