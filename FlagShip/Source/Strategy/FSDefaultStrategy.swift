@@ -135,6 +135,19 @@ class FSDefaultStrategy: FSDelegateStrategy {
     }
     
     func activateFlag(_ flag: FSFlag) {
+        // Prefetch uses Wingify `fetchFlags` (no impressions, including holdouts).
+        // Exposure via `exposeResult` when Flagship `value` / `visitorExposed` runs
+        // (visitorExposed defaults to true) — also for disabled/holdout stub flags.
+        if visitor.wingifyFlagSnapshot().featureKeys.contains(flag.key) {
+            FSWingifyRuntime.integration?.exposeFlag(for: visitor, featureKey: flag.key)
+            FlagshipLogManager.Log(
+                level: .INFO,
+                tag: .ACTIVATE,
+                messageToDisplay: FSLogMessage.MESSAGE("Wingify exposeResult for flag `\(flag.key)`. ABTasty activate skipped.")
+            )
+            return
+        }
+
         // Exit if we don’t have a modification present in current flag
         guard let modification = visitor.currentFlags[flag.key] else { return }
 
@@ -253,13 +266,14 @@ class FSDefaultStrategy: FSDelegateStrategy {
         }
     }
     
-    /// Get Flag Modification value
+    /// Get Flag Modification value — Wingify first, then ABTasty.
     func getFlagModification(_ key: String) -> FSModification? {
-        return visitor.currentFlags[key]
+        return resolveModification(key)
     }
         
     func getModificationInfo(_ key: String) -> [String: Any]? {
-        if let flagObject = visitor.currentFlags[key] {
+        // Skip Wingify holdout/disabled stubs (NSNull value) — they exist only so exposeResult can run.
+        if let flagObject = resolveModification(key), !(flagObject.value is NSNull) {
             return ["campaignId": flagObject.campaignId,
                     "variationGroupId": flagObject.variationGroupId,
                     "variationId": flagObject.variationId,
@@ -270,6 +284,20 @@ class FSDefaultStrategy: FSDelegateStrategy {
     }
     
     func getFlagStatus(_ key: String) -> FSFlagStatus {
+        // Wingify-known keys take priority (including disabled/holdout stubs kept for exposeResult).
+        // No ABTasty fallback when the key belongs to Wingify settings.
+        let wingify = visitor.wingifyFlagSnapshot()
+        if wingify.featureKeys.contains(key) {
+            if wingify.flags.keys.contains(key) {
+                // Holdout / disabled stubs use NSNull — treat as NOT_FOUND for value consumers.
+                if wingify.flags[key]?.value is NSNull {
+                    return .NOT_FOUND
+                }
+                return visitor.fetchStatus == .FETCHED ? .FETCHED : .FETCH_REQUIRED
+            }
+            return .NOT_FOUND
+        }
+
         switch visitor.fetchStatus {
         case .FETCHED:
             if visitor.currentFlags.keys.contains(key) {
@@ -287,14 +315,61 @@ class FSDefaultStrategy: FSDelegateStrategy {
         }
         return .NOT_FOUND
     }
+
+    /// Resolves a flag: check Wingify first (if key was in Wingify settings), otherwise ABTasty `currentFlags`.
+    private func resolveModification(_ key: String) -> FSModification? {
+        let wingify = visitor.wingifyFlagSnapshot()
+        if wingify.featureKeys.contains(key) {
+            return wingify.flags[key]
+        }
+        return visitor.currentFlags[key]
+    }
     
     func sendHit(_ hit: FSTrackingProtocol) {
         // Set the visitor Id and anonymous id  (See later to better )
         hit.visitorId = visitor.visitorId
         hit.anonymousId = visitor.anonymousId
+
+        // Same strategy as getFlag: if event key is in Wingify settings → Wingify only; else ABTasty.
+        if routeEventToWingifyIfNeeded(hit) {
+            return
+        }
+
         visitor.configManager.trackingManager?.sendHit(hit)
         // Troubleshooting hits
         FSDataUsageTracking.sharedInstance.processTSHits(label: CriticalPoints.VISITOR_SEND_HIT.rawValue, visitor: visitor, hit: hit)
+    }
+
+    /// Routes `FSEvent` to Wingify `trackEvent` when the event action is in `wingifyEventKeys`.
+    /// Returns `true` when handled by Wingify (ABTasty hit must not be sent).
+    @discardableResult
+    private func routeEventToWingifyIfNeeded(_ hit: FSTrackingProtocol) -> Bool {
+        guard hit.type == .EVENT,
+              let event = hit as? FSEvent,
+              let eventName = event.action?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !eventName.isEmpty,
+              eventName != FSConsentAction,
+              let integration = FSWingifyRuntime.integration,
+              integration.isConfigured,
+              visitor.wingifyFlagSnapshot().eventKeys.contains(eventName)
+        else {
+            return false
+        }
+
+        var properties: [String: Any] = [:]
+        if let label = event.label {
+            properties["label"] = label
+        }
+        if let value = event.eventValue {
+            properties["value"] = value
+        }
+
+        integration.trackEvent(
+            for: visitor,
+            eventName: eventName,
+            eventProperties: properties.isEmpty ? nil : properties
+        )
+        return true
     }
     
     /// _ Set Consent

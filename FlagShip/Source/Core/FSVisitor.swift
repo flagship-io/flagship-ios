@@ -24,6 +24,13 @@ import Foundation
     case NEW_INSTANCE
 }
 
+/// Flags, feature keys, and event keys captured under `fsQueue` for one read.
+struct WingifyFlagSnapshot {
+    let flags: [String: FSModification]
+    let featureKeys: Set<String>
+    let eventKeys: Set<String>
+}
+
 /// Visitor class
 @objc public class FSVisitor: NSObject {
     let fsQueue = DispatchQueue(label: "com.flagshipVisitor.queue", attributes: .concurrent)
@@ -55,6 +62,26 @@ import Foundation
 
     /// Modifications
     private var _currentFlags: [String: FSModification] = [:]
+    /// Modifications evaluated via Wingify during `fetchFlags` (enabled + disabled/holdout stubs)
+    public internal(set) var wingifyFlags: [String: FSModification] {
+        get { fsQueue.sync { _wingifyFlags } }
+        set { fsQueue.sync(flags: .barrier) { self._wingifyFlags = newValue } }
+    }
+    /// All Wingify feature keys from settings (including disabled). Used so getFlag prefers Wingify over ABTasty for these keys.
+    var wingifyFeatureKeys: Set<String> {
+        get { fsQueue.sync { _wingifyFeatureKeys } }
+        set { fsQueue.sync(flags: .barrier) { self._wingifyFeatureKeys = newValue } }
+    }
+    /// All Wingify event identifiers from settings (feature + holdout metrics). Used so sendHit(FSEvent) prefers Wingify trackEvent.
+    var wingifyEventKeys: Set<String> {
+        get { fsQueue.sync { _wingifyEventKeys } }
+        set { fsQueue.sync(flags: .barrier) { self._wingifyEventKeys = newValue } }
+    }
+    private var _wingifyFlags: [String: FSModification] = [:]
+    private var _wingifyFeatureKeys: Set<String> = []
+    private var _wingifyEventKeys: Set<String> = []
+    /// Optional Wingify options used when mapping this visitor to `WingifyUserContext`.
+    public internal(set) var wingifyUserContext: FSWingifyVisitorOptions?
     /// Context
     var context: FSContext
     /// Strategy
@@ -210,13 +237,70 @@ import Foundation
                         }
                     }
                 }
-                // Update the reason status
-                self.requiredFetchReason = reason
-                // Update the fetch status
-                self.fetchStatus = state
-                onFetchCompleted()
+                // When Wingify is configured, call Wingify `fetchFlags` and adapt into wingifyFlags.
+                self.prefetchWingifyFlagsIfNeeded {
+                    self.requiredFetchReason = reason
+                    self.fetchStatus = state
+                    onFetchCompleted()
+                }
             })
         })
+    }
+
+    /// One consistent Wingify view. Flags, feature keys, and event keys are replaced together.
+    func wingifyFlagSnapshot() -> WingifyFlagSnapshot {
+        fsQueue.sync {
+            WingifyFlagSnapshot(
+                flags: _wingifyFlags,
+                featureKeys: _wingifyFeatureKeys,
+                eventKeys: _wingifyEventKeys
+            )
+        }
+    }
+
+    /// Publishes a prefetch result only after all three collections are replaced.
+    func replaceWingifyFlags(
+        featureKeys: Set<String>,
+        eventKeys: Set<String>,
+        flags: [String: FSModification]
+    ) {
+        fsQueue.sync(flags: .barrier) {
+            _wingifyFeatureKeys = featureKeys
+            _wingifyEventKeys = eventKeys
+            _wingifyFlags = flags
+        }
+    }
+
+    func clearWingifyFlags() {
+        replaceWingifyFlags(featureKeys: [], eventKeys: [], flags: [:])
+    }
+
+    private func prefetchWingifyFlagsIfNeeded(completion: @escaping () -> Void) {
+        guard let integration = FSWingifyRuntime.integration, integration.isConfigured, hasConsented else {
+            clearWingifyFlags()
+            completion()
+            return
+        }
+
+        integration.prefetchFlags(for: self) { [weak self] featureKeys, eventKeys, modifications in
+            guard let self = self else {
+                completion()
+                return
+            }
+            self.replaceWingifyFlags(
+                featureKeys: featureKeys,
+                eventKeys: eventKeys,
+                flags: modifications
+            )
+            FlagshipLogManager.Log(
+                level: .INFO,
+                tag: .FLAG,
+                messageToDisplay: FSLogMessage.MESSAGE(
+                    "Wingify fetchFlags: \(featureKeys.count) feature key(s), \(eventKeys.count) event key(s), \(modifications.count) enabled"
+                )
+            )
+            completion()
+        }
     }
 
     func prepareEmotionAI(onCompleted: @escaping (_ score: String?, _ isAlreadyScored: Bool) -> Void) {

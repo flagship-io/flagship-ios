@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -72,12 +72,29 @@
 		8BF2DDED25681A9C005FF664 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8BF2DDEB25681A9C005FF664 /* LaunchScreen.storyboard */; };
 		8BF2DDF9256BCF77005FF664 /* FSTabBarViewCtrl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF2DDF8256BCF77005FF664 /* FSTabBarViewCtrl.swift */; };
 		8BF2DDFC256BD2B5005FF664 /* FSConfigViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF2DDFB256BD2B5005FF664 /* FSConfigViewController.swift */; };
-		8BF2DE03256BEDD9005FF664 /* Flagship.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8BF2DE02256BEDD9005FF664 /* Flagship.framework */; };
-		8BF2DE04256BEDD9005FF664 /* Flagship.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8BF2DE02256BEDD9005FF664 /* Flagship.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8BF2DE03256BEDD9005FF664 /* Flagship.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F5A1B0042C00000100DB0004 /* Flagship.framework */; };
+		8BF2DE04256BEDD9005FF664 /* Flagship.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F5A1B0042C00000100DB0004 /* Flagship.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8BF2DE07256C0B7E005FF664 /* FSUserViewCtrl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF2DE06256C0B7E005FF664 /* FSUserViewCtrl.swift */; };
 		8BF2DE42256F996A005FF664 /* FSContextViewCtrl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF2DE41256F996A005FF664 /* FSContextViewCtrl.swift */; };
+		BA29149D30D93D9700C7DD52 /* Wingify-FME in Frameworks */ = {isa = PBXBuildFile; productRef = BA29149C30D93D9700C7DD52 /* Wingify-FME */; };
+		BA2914B130D93D9700C7DD61 /* FlagshipWingify.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A130D93D9700C7DD61 /* FlagshipWingify.swift */; };
+		BA2914B230D93D9700C7DD62 /* WingifyContextMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A230D93D9700C7DD62 /* WingifyContextMapper.swift */; };
+		BA2914B330D93D9700C7DD63 /* WingifyEventTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A330D93D9700C7DD63 /* WingifyEventTracker.swift */; };
+		BA2914B430D93D9700C7DD64 /* WingifyExposureTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A430D93D9700C7DD64 /* WingifyExposureTracker.swift */; };
+		BA2914B530D93D9700C7DD65 /* WingifyFlagAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A530D93D9700C7DD65 /* WingifyFlagAdapter.swift */; };
+		BA2914B630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift */; };
+		BA2914B730D93D9700C7DD67 /* WingifyInitCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A730D93D9700C7DD67 /* WingifyInitCoordinator.swift */; };
+		BA2914C130D93D9700C7DD61 /* FlagshipWingify.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A130D93D9700C7DD61 /* FlagshipWingify.swift */; };
+		BA2914C230D93D9700C7DD62 /* WingifyContextMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A230D93D9700C7DD62 /* WingifyContextMapper.swift */; };
+		BA2914C330D93D9700C7DD63 /* WingifyEventTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A330D93D9700C7DD63 /* WingifyEventTracker.swift */; };
+		BA2914C430D93D9700C7DD64 /* WingifyExposureTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A430D93D9700C7DD64 /* WingifyExposureTracker.swift */; };
+		BA2914C530D93D9700C7DD65 /* WingifyFlagAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A530D93D9700C7DD65 /* WingifyFlagAdapter.swift */; };
+		BA2914C630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift */; };
+		BA2914C730D93D9700C7DD67 /* WingifyInitCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2914A730D93D9700C7DD67 /* WingifyInitCoordinator.swift */; };
+		BA2914E130D93D9700C7DD71 /* Wingify-FME in Frameworks */ = {isa = PBXBuildFile; productRef = BA29149C30D93D9700C7DD52 /* Wingify-FME */; };
 		F543E40F2CF0884A00293F6F /* score.swift in Sources */ = {isa = PBXBuildFile; fileRef = F543E40E2CF0884A00293F6F /* score.swift */; };
 		F54CDFD52D1AAFAB00AA5AB0 /* ShopController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54CDFD42D1AAFAB00AA5AB0 /* ShopController.swift */; };
+		F5A1B0082C00000100DB0008 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF2DDE225681A97005FF664 /* SceneDelegate.swift */; };
 		F5AA7D182AB999BA00584D0E /* FSFlagViewCtrl.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AA7D172AB999BA00584D0E /* FSFlagViewCtrl.swift */; };
 		F5AA7D1A2AB9A36500584D0E /* FlagViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AA7D192AB9A36500584D0E /* FlagViewCell.swift */; };
 		F5DAF6852A176BA500C0B140 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5DAF6842A176BA500C0B140 /* AppDelegate.swift */; };
@@ -86,9 +103,54 @@
 		F5DAF68C2A176BA500C0B140 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F5DAF68A2A176BA500C0B140 /* Main.storyboard */; };
 		F5DAF68E2A176BA600C0B140 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F5DAF68D2A176BA600C0B140 /* Assets.xcassets */; };
 		F5DAF6912A176BA600C0B140 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F5DAF68F2A176BA600C0B140 /* LaunchScreen.storyboard */; };
-		F5E5539B2BA99B26004ED340 /* Flagship.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8BBCAD4023FAD12C00126600 /* Flagship.framework */; };
-		F5E5539C2BA99B26004ED340 /* Flagship.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8BBCAD4023FAD12C00126600 /* Flagship.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F5E5539B2BA99B26004ED340 /* Flagship.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F5A1B0042C00000100DB0004 /* Flagship.framework */; };
+		F5E5539C2BA99B26004ED340 /* Flagship.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F5A1B0042C00000100DB0004 /* Flagship.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BA29149330D93D7500C7DD52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8B39E04623FD45F400E02DCD;
+			remoteInfo = FlagshipTests;
+		};
+		BA29149530D93D7500C7DD52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8B2D512C2805D36200866D61;
+			remoteInfo = "Flagship-macOS";
+		};
+		BA29149730D93D7500C7DD52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8B9F2A7F2809B8B300323094;
+			remoteInfo = "Flagship-tvOS";
+		};
+		BA29149930D93D7500C7DD52 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8B9F2ABE2809BA6100323094;
+			remoteInfo = "Flagship-watchOS";
+		};
+		F5A1B0022C00000100DB0002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8BBCAD3E23FAD0E200126600;
+			remoteInfo = Flagship;
+		};
+		F5A1B0032C00000100DB0003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 8BBCAD1823FAD0E200126600;
+			remoteInfo = Flagship;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		8BF2DE05256BEDDA005FF664 /* Embed Frameworks */ = {
@@ -116,7 +178,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		8B10597E241BF0B800227F1E /* Flagship.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Flagship.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B4939F327FF35B600DDAAB5 /* XNUIResponseFullScreenVC.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = XNUIResponseFullScreenVC.xib; sourceTree = "<group>"; };
 		8B4939F427FF35B600DDAAB5 /* XNUIResponseFullScreenVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XNUIResponseFullScreenVC.swift; sourceTree = "<group>"; };
 		8B4939F527FF35B600DDAAB5 /* XNUIHeaderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XNUIHeaderView.swift; sourceTree = "<group>"; };
@@ -177,9 +238,6 @@
 		8B90008B2575298600703DDB /* FSCustomTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSCustomTools.swift; sourceTree = "<group>"; };
 		8B9001692580D25800703DDB /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		8BB885B7280FC2ED0092F921 /* QApp.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = QApp.entitlements; sourceTree = "<group>"; };
-		8BBCAD4023FAD12C00126600 /* Flagship.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Flagship.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		8BF02D6523C39520006D154E /* FlagShip.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FlagShip.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		8BF02E1F23C78171006D154E /* FlagShip.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FlagShip.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8BF2DDDE25681A97005FF664 /* QApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8BF2DDE025681A97005FF664 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8BF2DDE225681A97005FF664 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -190,13 +248,13 @@
 		8BF2DDEE25681A9C005FF664 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8BF2DDF8256BCF77005FF664 /* FSTabBarViewCtrl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSTabBarViewCtrl.swift; sourceTree = "<group>"; };
 		8BF2DDFB256BD2B5005FF664 /* FSConfigViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSConfigViewController.swift; sourceTree = "<group>"; };
-		8BF2DE02256BEDD9005FF664 /* Flagship.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Flagship.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8BF2DE06256C0B7E005FF664 /* FSUserViewCtrl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSUserViewCtrl.swift; sourceTree = "<group>"; };
 		8BF2DE41256F996A005FF664 /* FSContextViewCtrl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSContextViewCtrl.swift; sourceTree = "<group>"; };
-		F514F7D02B6178EC00DB8340 /* Flagship.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flagship.h; sourceTree = "<group>"; };
+		F514F7D02B6178EC00DB8340 /* FlagShip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlagShip.h; sourceTree = "<group>"; };
 		F514F7D12B6178EC00DB8340 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F543E40E2CF0884A00293F6F /* score.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = score.swift; sourceTree = "<group>"; };
 		F54CDFD42D1AAFAB00AA5AB0 /* ShopController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopController.swift; sourceTree = "<group>"; };
+		F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = Flagship.xcodeproj; path = ../FlagShip/Flagship.xcodeproj; sourceTree = "<group>"; };
 		F5AA7D172AB999BA00584D0E /* FSFlagViewCtrl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSFlagViewCtrl.swift; sourceTree = "<group>"; };
 		F5AA7D192AB9A36500584D0E /* FlagViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlagViewCell.swift; sourceTree = "<group>"; };
 		F5DAF6822A176BA500C0B140 /* SmartQA.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartQA.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -210,6 +268,13 @@
 		F5DAF69B2A176BA700C0B140 /* SmartQATests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartQATests.swift; sourceTree = "<group>"; };
 		F5DAF6A52A176BA700C0B140 /* SmartQAUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartQAUITests.swift; sourceTree = "<group>"; };
 		F5DAF6A72A176BA700C0B140 /* SmartQAUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartQAUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		BA2914A130D93D9700C7DD61 /* FlagshipWingify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlagshipWingify.swift; sourceTree = "<group>"; };
+		BA2914A230D93D9700C7DD62 /* WingifyContextMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WingifyContextMapper.swift; sourceTree = "<group>"; };
+		BA2914A330D93D9700C7DD63 /* WingifyEventTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WingifyEventTracker.swift; sourceTree = "<group>"; };
+		BA2914A430D93D9700C7DD64 /* WingifyExposureTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WingifyExposureTracker.swift; sourceTree = "<group>"; };
+		BA2914A530D93D9700C7DD65 /* WingifyFlagAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WingifyFlagAdapter.swift; sourceTree = "<group>"; };
+		BA2914A630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WingifyFlagPrefetcher.swift; sourceTree = "<group>"; };
+		BA2914A730D93D9700C7DD67 /* WingifyInitCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WingifyInitCoordinator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -218,6 +283,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8BF2DE03256BEDD9005FF664 /* Flagship.framework in Frameworks */,
+				BA29149D30D93D9700C7DD52 /* Wingify-FME in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,6 +292,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F5E5539B2BA99B26004ED340 /* Flagship.framework in Frameworks */,
+				BA2914E130D93D9700C7DD71 /* Wingify-FME in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -421,7 +488,8 @@
 				F5DAF69A2A176BA700C0B140 /* SmartQATests */,
 				F5DAF6A42A176BA700C0B140 /* SmartQAUITests */,
 				8BEF092B23C3902700396B78 /* Products */,
-				8BF02D6423C39520006D154E /* Frameworks */,
+				F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */,
+				BA2914D030D93D9700C7DD70 /* WingifyBridge */,
 			);
 			sourceTree = "<group>";
 		};
@@ -432,18 +500,6 @@
 				F5DAF6822A176BA500C0B140 /* SmartQA.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		8BF02D6423C39520006D154E /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				8BF2DE02256BEDD9005FF664 /* Flagship.framework */,
-				8B10597E241BF0B800227F1E /* Flagship.framework */,
-				8BBCAD4023FAD12C00126600 /* Flagship.framework */,
-				8BF02E1F23C78171006D154E /* FlagShip.framework */,
-				8BF02D6523C39520006D154E /* FlagShip.framework */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		8BF2DDDF25681A97005FF664 /* QApp */ = {
@@ -477,10 +533,22 @@
 		F514F7D22B6178EC00DB8340 /* Flagship */ = {
 			isa = PBXGroup;
 			children = (
-				F514F7D02B6178EC00DB8340 /* Flagship.h */,
+				F514F7D02B6178EC00DB8340 /* FlagShip.h */,
 				F514F7D12B6178EC00DB8340 /* Info.plist */,
 			);
 			path = Flagship;
+			sourceTree = "<group>";
+		};
+		F5A1B0052C00000100DB0005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5A1B0042C00000100DB0004 /* Flagship.framework */,
+				BA29149430D93D7500C7DD52 /* FlagshipTests.xctest */,
+				BA29149630D93D7500C7DD52 /* Flagship_macOS.framework */,
+				BA29149830D93D7500C7DD52 /* Flagship_tvOS.framework */,
+				BA29149A30D93D7500C7DD52 /* Flagship_watchOS.framework */,
+			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 		F5DAF6832A176BA500C0B140 /* SmartQA */ = {
@@ -507,6 +575,21 @@
 			path = SmartQATests;
 			sourceTree = "<group>";
 		};
+		BA2914D030D93D9700C7DD70 /* WingifyBridge */ = {
+			isa = PBXGroup;
+			children = (
+				BA2914A130D93D9700C7DD61 /* FlagshipWingify.swift */,
+				BA2914A230D93D9700C7DD62 /* WingifyContextMapper.swift */,
+				BA2914A330D93D9700C7DD63 /* WingifyEventTracker.swift */,
+				BA2914A430D93D9700C7DD64 /* WingifyExposureTracker.swift */,
+				BA2914A530D93D9700C7DD65 /* WingifyFlagAdapter.swift */,
+				BA2914A630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift */,
+				BA2914A730D93D9700C7DD67 /* WingifyInitCoordinator.swift */,
+			);
+			name = WingifyBridge;
+			path = ../FlagShip/Source/WingifyBridge;
+			sourceTree = "<group>";
+		};
 		F5DAF6A42A176BA700C0B140 /* SmartQAUITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -531,8 +614,12 @@
 			buildRules = (
 			);
 			dependencies = (
+				F5A1B0062C00000100DB0006 /* PBXTargetDependency */,
 			);
 			name = QApp;
+			packageProductDependencies = (
+				BA29149C30D93D9700C7DD52 /* Wingify-FME */,
+			);
 			productName = QApp;
 			productReference = 8BF2DDDE25681A97005FF664 /* QApp.app */;
 			productType = "com.apple.product-type.application";
@@ -549,9 +636,11 @@
 			buildRules = (
 			);
 			dependencies = (
+				F5A1B0072C00000100DB0007 /* PBXTargetDependency */,
 			);
 			name = SmartQA;
 			packageProductDependencies = (
+				BA29149C30D93D9700C7DD52 /* Wingify-FME */,
 			);
 			productName = SmartQA;
 			productReference = F5DAF6822A176BA500C0B140 /* SmartQA.app */;
@@ -585,9 +674,16 @@
 			);
 			mainGroup = 8BEF092123C3902700396B78;
 			packageReferences = (
+				BA29149B30D93D9700C7DD52 /* XCRemoteSwiftPackageReference "vwo-fme-ios-sdk" */,
 			);
 			productRefGroup = 8BEF092B23C3902700396B78 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = F5A1B0052C00000100DB0005 /* Products */;
+					ProjectRef = F5A1B0012C00000100DB0001 /* Flagship.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				8BF2DDDD25681A97005FF664 /* QApp */,
@@ -595,6 +691,44 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		BA29149430D93D7500C7DD52 /* FlagshipTests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = FlagshipTests.xctest;
+			remoteRef = BA29149330D93D7500C7DD52 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BA29149630D93D7500C7DD52 /* Flagship_macOS.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = Flagship_macOS.framework;
+			remoteRef = BA29149530D93D7500C7DD52 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BA29149830D93D7500C7DD52 /* Flagship_tvOS.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = Flagship_tvOS.framework;
+			remoteRef = BA29149730D93D7500C7DD52 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BA29149A30D93D7500C7DD52 /* Flagship_watchOS.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = Flagship_watchOS.framework;
+			remoteRef = BA29149930D93D7500C7DD52 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		F5A1B0042C00000100DB0004 /* Flagship.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = Flagship.framework;
+			remoteRef = F5A1B0022C00000100DB0002 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		8BF2DDDC25681A97005FF664 /* Resources */ = {
@@ -655,6 +789,14 @@
 				8B493A3A27FF35B600DDAAB5 /* XNUIFiltersVC.swift in Sources */,
 				8B493A4C27FF35B600DDAAB5 /* XNUIHelper.swift in Sources */,
 				8BF2DDE125681A97005FF664 /* AppDelegate.swift in Sources */,
+				F5A1B0082C00000100DB0008 /* SceneDelegate.swift in Sources */,
+				BA2914B130D93D9700C7DD61 /* FlagshipWingify.swift in Sources */,
+				BA2914B230D93D9700C7DD62 /* WingifyContextMapper.swift in Sources */,
+				BA2914B330D93D9700C7DD63 /* WingifyEventTracker.swift in Sources */,
+				BA2914B430D93D9700C7DD64 /* WingifyExposureTracker.swift in Sources */,
+				BA2914B530D93D9700C7DD65 /* WingifyFlagAdapter.swift in Sources */,
+				BA2914B630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift in Sources */,
+				BA2914B730D93D9700C7DD67 /* WingifyInitCoordinator.swift in Sources */,
 				8B493A6327FF35B600DDAAB5 /* XNMIMEChecker.swift in Sources */,
 				8B493A4D27FF35B600DDAAB5 /* XNLoader.m in Sources */,
 				8B493A5727FF35B600DDAAB5 /* XNSlackLogHandler.swift in Sources */,
@@ -700,12 +842,32 @@
 				F5DAF6892A176BA500C0B140 /* ViewController.swift in Sources */,
 				F5DAF6852A176BA500C0B140 /* AppDelegate.swift in Sources */,
 				F543E40F2CF0884A00293F6F /* score.swift in Sources */,
+				BA2914C130D93D9700C7DD61 /* FlagshipWingify.swift in Sources */,
+				BA2914C230D93D9700C7DD62 /* WingifyContextMapper.swift in Sources */,
+				BA2914C330D93D9700C7DD63 /* WingifyEventTracker.swift in Sources */,
+				BA2914C430D93D9700C7DD64 /* WingifyExposureTracker.swift in Sources */,
+				BA2914C530D93D9700C7DD65 /* WingifyFlagAdapter.swift in Sources */,
+				BA2914C630D93D9700C7DD66 /* WingifyFlagPrefetcher.swift in Sources */,
+				BA2914C730D93D9700C7DD67 /* WingifyInitCoordinator.swift in Sources */,
 				F5DAF6872A176BA500C0B140 /* SceneDelegate.swift in Sources */,
 				F54CDFD52D1AAFAB00AA5AB0 /* ShopController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F5A1B0062C00000100DB0006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Flagship;
+			targetProxy = F5A1B0032C00000100DB0003 /* PBXContainerItemProxy */;
+		};
+		F5A1B0072C00000100DB0007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Flagship;
+			targetProxy = F5A1B0032C00000100DB0003 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		8BF2DDE625681A97005FF664 /* Main.storyboard */ = {
@@ -793,7 +955,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -848,7 +1010,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -930,7 +1092,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -961,7 +1123,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1006,6 +1168,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BA29149B30D93D9700C7DD52 /* XCRemoteSwiftPackageReference "vwo-fme-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/wingify/vwo-fme-ios-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 1.75.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BA29149C30D93D9700C7DD52 /* Wingify-FME */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA29149B30D93D9700C7DD52 /* XCRemoteSwiftPackageReference "vwo-fme-ios-sdk" */;
+			productName = "Wingify-FME";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8BEF092223C3902700396B78 /* Project object */;
 }

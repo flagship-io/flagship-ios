@@ -28,6 +28,10 @@ public class FSModification {
     let variationGroupName:String
     // VariationName
     let variationName:String
+    /// Wingify variables keyed by variable name (nil/empty for ABTasty flags).
+    var wingifyVariables: [String: Any] = [:]
+    /// Raw Wingify variable count from `getVariables()` (0 for ABTasty flags).
+    var wingifyVariableCount: Int = 0
     
     // init from campaign and variation
     internal init(aCampaign:FSCampaign,aVariation:FSVariation, valueForFlag:Any){
@@ -109,5 +113,60 @@ public class FSModification {
  
         // Set value
         value = valueForFlag
+    }
+
+    /// Creates a modification from a Wingify feature evaluation result.
+    /// Visible only to the Wingify bridge (`@_spi(FlagshipWingify) import Flagship`).
+    @_spi(FlagshipWingify)
+    public init(
+        fromWingify featureKey: String,
+        valueForFlag: Any,
+        campaignId: String,
+        variationId: String,
+        campaignName: String,
+        campaignType: String,
+        wingifyVariables: [String: Any] = [:],
+        wingifyVariableCount: Int = 0
+    ) {
+        self.campaignId = campaignId
+        self.variationGroupId = campaignId
+        self.variationId = variationId
+        self.isReference = false
+        self.type = campaignType
+        self.slug = featureKey
+        self.value = valueForFlag
+        self.campaignName = campaignName
+        self.variationGroupName = campaignName
+        self.variationName = variationId
+        self.wingifyVariables = wingifyVariables
+        self.wingifyVariableCount = wingifyVariableCount > 0 ? wingifyVariableCount : wingifyVariables.count
+    }
+
+    @_spi(FlagshipWingify)
+    public static func fromWingify(
+        featureKey: String,
+        value: Any,
+        campaignId: String,
+        variationId: String,
+        campaignName: String,
+        campaignType: String,
+        wingifyVariables: [String: Any] = [:],
+        wingifyVariableCount: Int = 0
+    ) -> FSModification {
+        FSModification(
+            fromWingify: featureKey,
+            valueForFlag: value,
+            campaignId: campaignId,
+            variationId: variationId,
+            campaignName: campaignName,
+            campaignType: campaignType,
+            wingifyVariables: wingifyVariables,
+            wingifyVariableCount: wingifyVariableCount
+        )
+    }
+
+    /// Resolves a Wingify variable by key. Returns nil if the variable key is missing.
+    func wingifyVariableValue(for valueKey: String) -> Any? {
+        wingifyVariables[valueKey]
     }
 }

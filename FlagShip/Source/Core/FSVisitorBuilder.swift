@@ -27,6 +27,8 @@ public typealias OnFlagStatusFetched = (()->Void)?
     public private(set) var _isAuthenticated: Bool = false
     /// instance
     private var _instanceType: Instance = .SHARED_INSTANCE
+    /// Optional Wingify user-context options
+    private var _wingifyUserContext: FSWingifyVisitorOptions?
     
     // Called every time the Flag status changes.
     private var _onFlagStatusChanged: OnFlagStatusChanged = nil
@@ -53,6 +55,26 @@ public typealias OnFlagStatusFetched = (()->Void)?
         _context = context
         return self
     }
+
+    /// Sets Wingify user-context options used when mapping this visitor to `WingifyUserContext`.
+    /// Effective only when the app links `FlagshipWingify` and starts with Wingify options.
+    /// - Parameters:
+    ///   - shouldUseDeviceIdAsUserId: When true, Wingify may fall back to the device ID if needed.
+    ///   - bucketingSeed: Optional seed for consistent Wingify bucketing.
+    ///   - postSegmentationVariables: Custom-variable keys used for Wingify post-segmentation.
+    @discardableResult
+    @objc public func withWingifyUserContext(
+        shouldUseDeviceIdAsUserId: Bool = false,
+        bucketingSeed: String? = nil,
+        postSegmentationVariables: [String]? = nil
+    ) -> FSVisitorBuilder {
+        _wingifyUserContext = FSWingifyVisitorOptions(
+            shouldUseDeviceIdAsUserId: shouldUseDeviceIdAsUserId,
+            bucketingSeed: bucketingSeed,
+            postSegmentationVariables: postSegmentationVariables
+        )
+        return self
+    }
     
     @objc public func isAuthenticated(_ autenticated: Bool)->FSVisitorBuilder {
         _isAuthenticated = autenticated
@@ -77,9 +99,8 @@ public typealias OnFlagStatusFetched = (()->Void)?
     
     
     @objc public func build()->FSVisitor {
-        let newVisitor = Flagship.sharedInstance.newVisitor(_visitorId, context: _context, hasConsented: _hasConsented, isAuthenticated: _isAuthenticated, pOnFlagStatusChanged: _onFlagStatusChanged, pOnFlagStatusFetchRequired: _onFlagStatusFetchRequired, pOnFlagStatusFetched: _onFlagStatusFetched
-        
-        )
+        let newVisitor = Flagship.sharedInstance.newVisitor(_visitorId, context: _context, hasConsented: _hasConsented, isAuthenticated: _isAuthenticated, pOnFlagStatusChanged: _onFlagStatusChanged, pOnFlagStatusFetchRequired: _onFlagStatusFetchRequired, pOnFlagStatusFetched: _onFlagStatusFetched)
+        newVisitor.wingifyUserContext = _wingifyUserContext
         
         if _instanceType == .SHARED_INSTANCE {
             /// Set this visitor as shared instance

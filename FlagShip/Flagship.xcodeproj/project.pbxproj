@@ -386,6 +386,14 @@
 		F5FC952629C4BADD00686BC6 /* FSBatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FC952429C4BADD00686BC6 /* FSBatch.swift */; };
 		F5FC952729C4BADD00686BC6 /* FSBatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FC952429C4BADD00686BC6 /* FSBatch.swift */; };
 		F5FC952829C4BADD00686BC6 /* FSBatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5FC952429C4BADD00686BC6 /* FSBatch.swift */; };
+		A1B100000000000000000011 /* FSWingifyIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000001 /* FSWingifyIntegration.swift */; };
+		A1B100000000000000000012 /* FSWingifyIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000001 /* FSWingifyIntegration.swift */; };
+		A1B100000000000000000013 /* FSWingifyIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000001 /* FSWingifyIntegration.swift */; };
+		A1B100000000000000000014 /* FSWingifyIntegration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000001 /* FSWingifyIntegration.swift */; };
+		A1B100000000000000000021 /* FSWingifyVisitorOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000002 /* FSWingifyVisitorOptions.swift */; };
+		A1B100000000000000000022 /* FSWingifyVisitorOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000002 /* FSWingifyVisitorOptions.swift */; };
+		A1B100000000000000000023 /* FSWingifyVisitorOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000002 /* FSWingifyVisitorOptions.swift */; };
+		A1B100000000000000000024 /* FSWingifyVisitorOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B100000000000000000002 /* FSWingifyVisitorOptions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -402,7 +410,7 @@
 		8B2D512C2805D36200866D61 /* Flagship_macOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Flagship_macOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B2D51352805D3FD00866D61 /* Flagship_macOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flagship_macOS.h; sourceTree = "<group>"; };
 		8B39E04623FD45F400E02DCD /* FlagshipTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlagshipTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8B535FA923FD48CB005A13CE /* Flagship.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Flagship.h; sourceTree = "<group>"; };
+		8B535FA923FD48CB005A13CE /* FlagShip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlagShip.h; sourceTree = "<group>"; };
 		8B535FAA23FD48CB005A13CE /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8B67365E27FEBE4C003EC960 /* murmurhash3.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = murmurhash3.swift; sourceTree = "<group>"; };
 		8B67365F27FEBE4C003EC960 /* Data+PrettyPrint.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Data+PrettyPrint.swift"; sourceTree = "<group>"; };
@@ -533,6 +541,8 @@
 		F5FC951A29C4B87D00686BC6 /* FSPoolQueue.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FSPoolQueue.swift; sourceTree = "<group>"; };
 		F5FC951B29C4B87D00686BC6 /* FSBatchManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FSBatchManager.swift; sourceTree = "<group>"; };
 		F5FC952429C4BADD00686BC6 /* FSBatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSBatch.swift; sourceTree = "<group>"; };
+		A1B100000000000000000001 /* FSWingifyIntegration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSWingifyIntegration.swift; sourceTree = "<group>"; };
+		A1B100000000000000000002 /* FSWingifyVisitorOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FSWingifyVisitorOptions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -587,7 +597,7 @@
 		8B535FA823FD48CB005A13CE /* Flagship */ = {
 			isa = PBXGroup;
 			children = (
-				8B535FA923FD48CB005A13CE /* Flagship.h */,
+				8B535FA923FD48CB005A13CE /* FlagShip.h */,
 				8B535FAA23FD48CB005A13CE /* Info.plist */,
 			);
 			name = Flagship;
@@ -644,6 +654,7 @@
 				8B67366927FEBE4C003EC960 /* FSVisitor+Campaigns.swift */,
 				8B67366A27FEBE4C003EC960 /* FSVisitor+objc.swift */,
 				8B67366B27FEBE4C003EC960 /* FSVisitor.swift */,
+				A1B100000000000000000001 /* FSWingifyIntegration.swift */,
 				F5E44CC52B2769A900A8C8F1 /* FSStatus.swift */,
 				F55CC59D2C077D7D000A21CF /* FSFlagMetadata.swift */,
 			);
@@ -719,6 +730,7 @@
 			isa = PBXGroup;
 			children = (
 				8B67368627FEBE4C003EC960 /* FlagshipConfig.swift */,
+				A1B100000000000000000002 /* FSWingifyVisitorOptions.swift */,
 				8B67368727FEBE4C003EC960 /* FSConfigManager.swift */,
 				F50E958E29CDD977000B333F /* FSTrackingManagerConfig.swift */,
 			);
@@ -1227,6 +1239,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1B100000000000000000011 /* FSWingifyIntegration.swift in Sources */,
+				A1B100000000000000000021 /* FSWingifyVisitorOptions.swift in Sources */,
 				8B2D51372805D43C00866D61 /* murmurhash3.swift in Sources */,
 				8B2D51382805D43C00866D61 /* Data+PrettyPrint.swift in Sources */,
 				8B2D51392805D43C00866D61 /* FSTools.swift in Sources */,
@@ -1345,6 +1359,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1B100000000000000000012 /* FSWingifyIntegration.swift in Sources */,
+				A1B100000000000000000022 /* FSWingifyVisitorOptions.swift in Sources */,
 				8B9F2A862809B8E600323094 /* murmurhash3.swift in Sources */,
 				8B9F2A872809B8E600323094 /* Data+PrettyPrint.swift in Sources */,
 				8B9F2A882809B8E600323094 /* FSTools.swift in Sources */,
@@ -1432,6 +1448,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1B100000000000000000013 /* FSWingifyIntegration.swift in Sources */,
+				A1B100000000000000000023 /* FSWingifyVisitorOptions.swift in Sources */,
 				8B9F2AC52809BA8200323094 /* murmurhash3.swift in Sources */,
 				8B9F2AC62809BA8200323094 /* Data+PrettyPrint.swift in Sources */,
 				8B9F2AC72809BA8200323094 /* FSTools.swift in Sources */,
@@ -1519,6 +1537,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1B100000000000000000014 /* FSWingifyIntegration.swift in Sources */,
+				A1B100000000000000000024 /* FSWingifyVisitorOptions.swift in Sources */,
 				8B67369F27FED3E5003EC960 /* murmurhash3.swift in Sources */,
 				8B6736A027FED3E5003EC960 /* Data+PrettyPrint.swift in Sources */,
 				8B6736A127FED3E5003EC960 /* FSTools.swift in Sources */,
@@ -1908,7 +1928,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.0.2;
+				MARKETING_VERSION = 5.1.0;
 				OTHER_LDFLAGS = "";
 				OTHER_SWIFT_FLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = ABTasty.FlagShip;
@@ -1942,7 +1962,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 5.0.2;
+				MARKETING_VERSION = 5.1.0;
 				OTHER_LDFLAGS = "";
 				OTHER_SWIFT_FLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = ABTasty.FlagShip;
@@ -2007,7 +2027,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2065,7 +2085,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;

@@ -35,25 +35,59 @@ public class FSFlag: NSObject {
     
     /// Getting value for flag
     /// - Parameters:
+    ///   - variableKey: Optional Wingify variable key. When set for a Wingify-backed flag, returns that variable's value; if missing, blank, or type-mismatched, returns `defaultValue`. Ignored for ABTasty flags.
     ///   - defaultValue: input given by the developer
     ///   - visitorExposed: optional input to expose flag
     /// - Returns: Return a flag value. See the documentation for more details
-    public func value<T>(defaultValue: T?, visitorExposed: Bool = true)->T? {
+    ///
+    /// Examples:
+    /// ```
+    /// flag.value(defaultValue: "default")
+    /// flag.value(variableKey: "cta", defaultValue: "default-cta")
+    /// flag.value(variableKey: "discount", defaultValue: 0)
+    /// flag.value(variableKey: "jsontest", defaultValue: ["default": "default"] as [String: Any])
+    /// ```
+    ///
+    /// For dashboard **JSON** variables, pass `defaultValue` as `[String: Any]` (or `[Any]` for JSON arrays).
+    /// A plain dictionary literal like `["a": "b"]` is inferred as `[String: String]` and will not match
+    /// JSON objects that contain numbers/bools.
+    public func value<T>(variableKey valueKey: String? = nil, defaultValue: T?, visitorExposed: Bool = true) -> T? {
         var result: T?
         // Update the default value
         self.defaultValue = defaultValue
         if let flagModification = strategy?.getStrategy().getFlagModification(key) {
-            if isSameType_or_DefaultValue_Nil(defaultValue, flagModification.value) { /// _ have same type with default value OR the default value is nil
-                ///
-                FlagshipLogManager.Log(level: .ALL, tag: .GET_MODIFICATION, messageToDisplay: .MESSAGE("The value of the flag `\(key)` is `\(flagModification.value)"))
-                
-                result = flagModification.value as? T
+            // Wingify: empty or whitespace-only variable key → return defaultValue + warning
+            if shouldRejectBlankWingifyValueKey(flagModification, valueKey: valueKey, defaultValue: defaultValue) {
+                if visitorExposed {
+                    self.visitorExposed()
+                }
+                return defaultValue
+            }
+
+            let resolvedValue = resolveFlagValue(from: flagModification, variableKey: valueKey, defaultValue: defaultValue)
+
+            if let resolvedValue = resolvedValue, !(resolvedValue is NSNull) {
+                if let typedValue = castFlagValue(resolvedValue, defaultValue: defaultValue) {
+                    FlagshipLogManager.Log(level: .ALL, tag: .GET_MODIFICATION, messageToDisplay: .MESSAGE("The value of the flag `\(key)` is `\(typedValue)`"))
+                    result = typedValue
+                    isSafeToExpose = true
+                } else {
+                    result = defaultValue
+                    var msg = "For the visitor \(strategy?.visitor.visitorId ?? ""), the flag `\(key)` value type does not match. Therefore, the default value \(String(describing: defaultValue)) has been returned"
+                    if dictionaryValue(from: resolvedValue) != nil {
+                        msg += " Tip: for JSON variables use `defaultValue: [:] as [String: Any]` (a plain `[:]` literal is `[String: String]` and will not match mixed JSON)."
+                    }
+                    FlagshipLogManager.Log(level: .ALL, tag: .ACTIVATE, messageToDisplay: FSLogMessage.MESSAGE(msg))
+                    isSafeToExpose = false
+                    FSDataUsageTracking.sharedInstance.proceesTSFlag(crticalPointLabel: .GET_FLAG_VALUE_TYPE_WARNING, f: self, v: strategy?.visitor)
+                }
             } else {
                 result = defaultValue
-                let msg = "For the visitor \(strategy?.visitor.visitorId ?? ""), no flags were found with the key \(key). Therefore, the default value \(String(describing: defaultValue)) has been returned"
-                FlagshipLogManager.Log(level: .ALL, tag: .ACTIVATE, messageToDisplay: FSLogMessage.MESSAGE(msg))
-                // Send TR on flag type mismatch
-                FSDataUsageTracking.sharedInstance.proceesTSFlag(crticalPointLabel: .GET_FLAG_VALUE_TYPE_WARNING, f: self, v: strategy?.visitor)
+                // Avoid the misleading "different type" safer-exposure warning when the value was simply missing
+                // (including Wingify holdout / disabled features that still need exposeResult).
+                isSafeToExpose = true
+                let msg = "For the visitor \(strategy?.visitor.visitorId ?? ""), no value was found for flag `\(key)`\(valueKey.map { " variable `\($0)`" } ?? ""). Therefore, the default value \(String(describing: defaultValue)) has been returned"
+                FlagshipLogManager.Log(level: .ALL, tag: .GET_MODIFICATION, messageToDisplay: FSLogMessage.MESSAGE(msg))
             }
             
             /// Activate
@@ -62,13 +96,64 @@ public class FSFlag: NSObject {
             }
             return result
         }
+        // Flag is missing. A blank variable key is still an input error and must be reported on its own.
+        if isBlankProvidedValueKey(valueKey) {
+            logBlankValueKey(defaultValue: defaultValue)
+            return defaultValue
+        }
         FlagshipLogManager.Log(level: .ALL, tag: .GET_MODIFICATION, messageToDisplay: .MESSAGE("The key doon't exist ===> return the defaultValue"))
         // Send TR on flag not found
         FSDataUsageTracking.sharedInstance.proceesTSFlag(crticalPointLabel: .GET_FLAG_VALUE_FLAG_NOT_FOUND, f: self, v: strategy?.visitor)
 
         return defaultValue
     }
-    
+
+    /// Resolves the raw value for ABTasty or Wingify (optionally by variable key).
+    private func resolveFlagValue<T>(from modification: FSModification, variableKey valueKey: String?, defaultValue: T?) -> Any? {
+        if modification.type == "wingify", let valueKey = usableValueKey(valueKey) {
+            if let variableValue = modification.wingifyVariableValue(for: valueKey) {
+                return variableValue
+            }
+            // Sticky / single-var features: apps often pass the feature key as Value.
+            // Fall back to the primary modification value when the named variable is missing.
+            if valueKey == key || modification.wingifyVariables.count <= 1 {
+                return modification.value
+            }
+            return nil
+        }
+        // No variable key: the feature's primary value. For one variable that is the variable.
+        // For several variables it is the first variable. A provided key is resolved above.
+        return modification.value
+    }
+
+    /// Wingify call with an empty or whitespace-only variable key (`""`, `" "`).
+    /// Logs a warning and signals the caller to return `defaultValue`.
+    private func shouldRejectBlankWingifyValueKey<T>(_ modification: FSModification, valueKey: String?, defaultValue: T?) -> Bool {
+        guard modification.type == "wingify", isBlankProvidedValueKey(valueKey) else { return false }
+
+        logBlankValueKey(defaultValue: defaultValue)
+        return true
+    }
+
+    private func logBlankValueKey<T>(defaultValue: T?) {
+        isSafeToExpose = true
+        let msg = "For the visitor \(strategy?.visitor.visitorId ?? ""), the variable key for flag `\(key)` is empty. Therefore, the default value \(String(describing: defaultValue)) has been returned"
+        FlagshipLogManager.Log(level: .ALL, tag: .GET_MODIFICATION, messageToDisplay: .MESSAGE(msg))
+    }
+
+    /// A caller-supplied key that is empty or only whitespace. `nil` means the key was omitted.
+    private func isBlankProvidedValueKey(_ valueKey: String?) -> Bool {
+        guard let valueKey else { return false }
+        return valueKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Trims a variable key. Returns nil when the key was omitted or is blank.
+    private func usableValueKey(_ valueKey: String?) -> String? {
+        guard let valueKey else { return nil }
+        let trimmed = valueKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
+
     @objc public func visitorExposed() {
         /// check if the value function is called before
         if strategy?.getStrategy().getFlagModification(key) != nil {
@@ -98,13 +183,98 @@ public class FSFlag: NSObject {
     /// _ Check the type of flag's value with the default value
     /// _ This check return true when the default value is nil
     private func isSameType_or_DefaultValue_Nil<T>(_ defaultValue: T?, _ value: Any)->Bool {
-        var matchedType = false
         /// If the default value given in the getFalg() is nil then the check return true
         if defaultValue == nil {
             isSafeToExpose = true
             return true
         }
-        matchedType = value is T; isSafeToExpose = matchedType
+        let matchedType = castFlagValue(value, defaultValue: defaultValue) != nil
+        isSafeToExpose = matchedType
         return matchedType
+    }
+
+    /// Casts a resolved flag value to `T`, including JSON object/array bridging.
+    private func castFlagValue<T>(_ value: Any, defaultValue: T?) -> T? {
+        if defaultValue == nil {
+            return value as? T
+        }
+        if let typed = value as? T {
+            return typed
+        }
+
+        let normalized = normalizeJSONLikeValue(value)
+        if let typed = normalized as? T {
+            return typed
+        }
+
+        // JSON objects → dictionary `T` (`[String: Any]`, NSDictionary, …)
+        if let dict = dictionaryValue(from: normalized) {
+            if let typed = dict as? T { return typed }
+            if let typed = (dict as NSDictionary) as? T { return typed }
+        }
+
+        // JSON arrays → array `T` (`[Any]`, NSArray, …)
+        if let array = arrayValue(from: normalized) {
+            if let typed = array as? T { return typed }
+            if let typed = (array as NSArray) as? T { return typed }
+        }
+
+        return nil
+    }
+
+    private func normalizeJSONLikeValue(_ value: Any) -> Any {
+        if let string = value as? String {
+            let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+            if (trimmed.hasPrefix("{") && trimmed.hasSuffix("}"))
+                || (trimmed.hasPrefix("[") && trimmed.hasSuffix("]")) {
+                if let data = trimmed.data(using: .utf8),
+                   let json = try? JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) {
+                    return json
+                }
+            }
+        }
+        return value
+    }
+
+    private func dictionaryValue(from value: Any) -> [String: Any]? {
+        if let dict = value as? [String: Any] { return dict }
+        if let dict = value as? [AnyHashable: Any] {
+            var result: [String: Any] = [:]
+            for (key, item) in dict {
+                result[String(describing: key)] = item
+            }
+            return result
+        }
+        if let dict = value as? NSDictionary {
+            var result: [String: Any] = [:]
+            dict.forEach { key, item in
+                result[String(describing: key)] = item
+            }
+            return result
+        }
+        return nil
+    }
+
+    private func arrayValue(from value: Any) -> [Any]? {
+        if let array = value as? [Any] { return array }
+        if let array = value as? NSArray {
+            return array.map { $0 }
+        }
+        return nil
+    }
+}
+
+public extension FSFlag {
+    /// Convenience for dashboard JSON object variables. Use this (or `as [String: Any]`) so
+    /// mixed-type JSON like `{"age": 10, "name": "parvesh"}` is returned instead of the default.
+    /// The result stays optional so existing `if let` call sites keep compiling.
+    func value(variableKey valueKey: String? = nil, defaultValue: [String: Any], visitorExposed: Bool = true) -> [String: Any]? {
+        self.value(variableKey: valueKey, defaultValue: Optional(defaultValue), visitorExposed: visitorExposed)
+    }
+
+    /// Convenience for dashboard JSON array variables.
+    /// The result stays optional so existing `if let` call sites keep compiling.
+    func value(variableKey valueKey: String? = nil, defaultValue: [Any], visitorExposed: Bool = true) -> [Any]? {
+        self.value(variableKey: valueKey, defaultValue: Optional(defaultValue), visitorExposed: visitorExposed)
     }
 }
